@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will You Be My Valentine? Page with Runaway No Button – Free HTML Template</title>
+<meta name="description" content="Ask &quot;Will you be my Valentine?&quot; with a page where the No button runs away and the Yes button keeps growing. Free single-file HTML template.">
+<meta name="keywords" content="will you be my valentine, valentine website, runaway no button, valentines day page, ask someone out, romantic website, gift for girlfriend, html template">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ziadelhabashy.github.io/valentine-template/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will You Be My Valentine? Page with Runaway No Button – Free HTML Template">
+<meta property="og:description" content="Ask &quot;Will you be my Valentine?&quot; with a No button that runs away and a Yes button that grows. Free HTML template.">
+<meta property="og:url" content="https://ziadelhabashy.github.io/valentine-template/">
+<meta property="og:image" content="https://ziadelhabashy.github.io/valentine-template/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💘</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFE3E8;
+    --bg2: #FFC9D4;
+    --red: #D7263D;
+    --deep: #5C0F1E;
+    --soft: #A8475A;
+    --white: #FFF8F9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html, body { height: 100%; }
+  body {
+    background: radial-gradient(110% 80% at 50% 30%, var(--bg), var(--bg2));
+    color: var(--deep);
+    font: 17px/1.5 "Quicksand", system-ui, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  h1, h2 { font-family: "Playfair Display", Georgia, serif; line-height: 1.08; font-weight: 600; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--deep); outline-offset: 4px; }
+
+  .floaters { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .floaters svg {
+    position: absolute; bottom: -40px; fill: var(--red); opacity: .18;
+    animation: rise linear infinite;
+  }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(25deg); } }
+
+  .ask {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 1.4rem;
+    padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  }
+  .heart { width: clamp(120px, 34vw, 190px); animation: beat 1.3s ease-in-out infinite; }
+  .heart path { fill: var(--red); }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.1); } 30% { transform: scale(1); } 45% { transform: scale(1.06); } }
+  .to { color: var(--soft); font-size: 1.1rem; font-weight: 600; }
+  .ask h1 { font-size: clamp(2.1rem, 9vw, 3.4rem); max-width: 14ch; }
+  .note { color: var(--soft); min-height: 1.5em; font-weight: 600; }
+
+  .buttons { display: flex; gap: 1rem; align-items: center; justify-content: center; flex-wrap: wrap; min-height: 80px; }
+  .btn {
+    border: 0; border-radius: 999px; min-height: 48px; padding: .8rem 1.9rem;
+    font-weight: 700; font-size: 1.15rem;
+    transition: transform .2s, font-size .25s, padding .25s;
+  }
+  .yes { background: var(--red); color: var(--white); box-shadow: 0 14px 30px -12px rgba(215,38,61,.8); }
+  .yes:active { transform: scale(.95); }
+  .no { background: var(--white); color: var(--deep); box-shadow: 0 8px 20px -10px rgba(92,15,30,.4); }
+  .no.loose {
+    position: fixed; z-index: 5;
+    transition: left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1), transform .2s;
+  }
+
+  .yay {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 1.1rem;
+    padding: calc(env(safe-area-inset-top, 0px) + 1.5rem) 1.5rem calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+    background: var(--red); color: var(--white);
+    clip-path: circle(0% at 50% 50%);
+    transition: clip-path 1s cubic-bezier(.7,0,.2,1);
+  }
+  .yay.on { clip-path: circle(150% at 50% 50%); }
+  .yay h2 { font-size: clamp(2.4rem, 11vw, 4.2rem); font-style: italic; font-weight: 500; }
+  .yay .lines { display: grid; gap: .6rem; font-size: 1.15rem; max-width: 30ch; font-weight: 600; }
+  .yay .plan {
+    margin-top: .6rem; padding: 1rem 1.4rem; border-radius: 18px;
+    border: 2px dashed rgba(255,248,249,.6); font-weight: 700; font-size: 1.1rem;
+  }
+  .yay .plan:empty { display: none; }
+  .yay .sign { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.4rem; margin-top: .4rem; }
+
+  #burst { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="floaters" id="floaters" aria-hidden="true"></div>
+
+<main class="ask">
+  <svg class="heart" viewBox="0 0 100 90" aria-hidden="true"><path d="M50 88 C20 66 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 66 50 88Z"/></svg>
+  <p class="to">{{RECIPIENT}},</p>
+  <h1>{{QUESTION}}</h1>
+  <p class="note" id="note" aria-live="polite"></p>
+  <div class="buttons">
+    <button class="btn yes" id="yes">{{YES_BUTTON}}</button>
+    <button class="btn no" id="no">{{NO_BUTTON}}</button>
+  </div>
+</main>
+
+<section class="yay" id="yay" aria-live="polite">
+  <h2>{{YES_TITLE}}</h2>
+  <div class="lines" data-lines="YES_MESSAGE"></div>
+  <p class="plan">{{DATE_PLAN}}</p>
+  <p class="sign">{{SENDER}}</p>
+</section>
+
+<canvas id="burst"></canvas>
+
+<script>
+  // ============ EDIT THIS: everything personal is here ============
+  const CONFIG = {
+    RECIPIENT: 'Their Name',
+    SENDER: 'Your Name',
+    PAGE_TITLE: 'A question for {{RECIPIENT}}',
+
+    QUESTION: 'Will you be my Valentine?',
+    YES_BUTTON: 'Yes',
+    NO_BUTTON: 'No',
+
+    // Each time they try to press No, the No button runs away, shows the next line,
+    // and the Yes button grows a little.
+    NO_LINES: [
+      'Are you sure?',
+      'Think again',
+      'Wrong button',
+      'Nice try',
+      'The No button is shy',
+      'Just press Yes',
+      'You know you want to'
+    ],
+
+    YES_TITLE: 'Yay!',
+    YES_MESSAGE: [
+      '[A sweet line for when they say yes]',
+      '[Another line]'
+    ],
+    DATE_PLAN: '[Your Valentine plan, e.g. Dinner on the 14th at 8. Dress up.]',   // leave '' to hide
+
+    NTFY_TOPIC: ''                    // optional: your ntfy.sh topic to get a phone ping when they say yes
+  };
+
+  // ---------- Fills the page from CONFIG (no need to edit below) ----------
+  function tpl(s, depth) {
+    depth = depth || 0;
+    return String(s).replace(/\{\{(\w+)\}\}/g, (m, k) =>
+      k in CONFIG ? (depth < 3 ? tpl(CONFIG[k], depth + 1) : String(CONFIG[k])) : m);
+  }
+  (function fill() {
+    if (!/^\s*(her|his|their|your)\s+name\s*$/i.test(CONFIG.RECIPIENT || '')) document.title = tpl(CONFIG.PAGE_TITLE);
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (w.nextNode()) nodes.push(w.currentNode);
+    nodes.forEach(n => { if (n.nodeValue.includes('{{')) n.nodeValue = tpl(n.nodeValue); });
+    document.querySelectorAll('[data-lines]').forEach(el => {
+      el.textContent = '';
+      (CONFIG[el.dataset.lines] || []).forEach(t => {
+        const p = document.createElement('p');
+        p.textContent = tpl(t);
+        el.appendChild(p);
+      });
+    });
+    document.querySelectorAll('.plan').forEach(el => { if (!el.textContent.trim()) el.textContent = ''; });
+  })();
+  function notify(msg) {
+    if (!CONFIG.NTFY_TOPIC) return;
+    fetch('https://ntfy.sh/' + CONFIG.NTFY_TOPIC, { method: 'POST', body: msg, keepalive: true }).catch(() => {});
+  }
+
+  {
+    const $ = id => document.getElementById(id);
+    const heartPath = 'M50 88 C20 66 2 48 2 27 C2 12 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 12 98 27 C98 48 80 66 50 88Z';
+
+    // floating hearts
+    for (let i = 0; i < 14; i++) {
+      const s = 14 + Math.random() * 26;
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      el.setAttribute('viewBox', '0 0 100 90');
+      el.setAttribute('width', s); el.setAttribute('height', s);
+      el.innerHTML = '<path d="' + heartPath + '"/>';
+      el.style.left = Math.random() * 100 + '%';
+      el.style.animationDuration = (9 + Math.random() * 10) + 's';
+      el.style.animationDelay = (-Math.random() * 18) + 's';
+      $('floaters').appendChild(el);
+    }
+
+    // runaway No
+    const no = $('no'), yes = $('yes');
+    let tries = 0, lastRun = 0;
+    function run(e) {
+      if (e) e.preventDefault();
+      const now = Date.now();
+      if (now - lastRun < 120) return;
+      lastRun = now;
+      const r = no.getBoundingClientRect();
+      if (!no.classList.contains('loose')) {
+        no.style.left = r.left + 'px'; no.style.top = r.top + 'px';
+        no.classList.add('loose');
+        no.getBoundingClientRect();
+      }
+      const pad = 16, w = r.width, h = r.height;
+      const yr = yes.getBoundingClientRect();
+      let x, y, guard = 0;
+      do {
+        x = pad + Math.random() * Math.max(1, innerWidth - w - pad * 2);
+        y = pad + Math.random() * Math.max(1, innerHeight - h - pad * 2);
+        guard++;
+      } while (guard < 30 && (Math.hypot(x - r.left, y - r.top) < 120 ||
+        (x < yr.right + 10 && x + w > yr.left - 10 && y < yr.bottom + 10 && y + h > yr.top - 10)));
+      no.style.left = x + 'px'; no.style.top = y + 'px';
+
+      const lines = CONFIG.NO_LINES || [];
+      if (lines.length) $('note').textContent = tpl(lines[tries % lines.length]);
+      tries++;
+      const grow = Math.min(1 + tries * .12, 2.2);
+      yes.style.fontSize = (1.15 * grow) + 'rem';
+      yes.style.padding = (.8 * grow) + 'rem ' + (1.9 * grow) + 'rem';
+    }
+    no.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') run(e); });
+    no.addEventListener('pointerdown', run);
+    no.addEventListener('click', run);
+    no.addEventListener('focus', () => { if (tries) yes.focus(); });
+    addEventListener('resize', () => { if (no.classList.contains('loose')) run(); });
+
+    // Yes
+    yes.addEventListener('click', () => {
+      no.style.display = 'none';
+      $('yay').classList.add('on');
+      notify(tpl('{{RECIPIENT}} said yes!'));
+      setTimeout(burst, 500);
+    });
+
+    // heart burst
+    const cv = $('burst'), cx = cv.getContext('2d');
+    const hp = new Path2D(heartPath);
+    function burst() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+      const pal = ['#FFF8F9', '#FFC9D4', '#FF8FA3', '#5C0F1E'];
+      let parts = [];
+      for (let i = 0; i < 90; i++) {
+        const a = Math.random() * Math.PI * 2, sp = 4 + Math.random() * 9;
+        parts.push({ x: innerWidth / 2, y: innerHeight / 2, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3,
+          s: .12 + Math.random() * .22, r: Math.random() * 6, c: pal[i % pal.length], life: 1 });
+      }
+      (function draw() {
+        cx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+        cx.clearRect(0, 0, innerWidth, innerHeight);
+        parts.forEach(p => {
+          p.vy += .18; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.life -= .007;
+          cx.save(); cx.globalAlpha = Math.max(0, p.life);
+          cx.translate(p.x, p.y); cx.rotate(p.r + p.vx * .05); cx.scale(p.s, p.s); cx.translate(-50, -45);
+          cx.fillStyle = p.c; cx.fill(hp); cx.restore();
+        });
+        parts = parts.filter(p => p.life > 0 && p.y < innerHeight + 60);
+        if (parts.length) requestAnimationFrame(draw);
+        else cx.clearRect(0, 0, innerWidth, innerHeight);
+      })();
+    }
+  }
+</script>
+</body>
+</html>
